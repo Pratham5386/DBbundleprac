@@ -1,0 +1,15 @@
+resources:
+  jobs:
+    demojob:
+      name: demojob
+      tasks:
+        - task_key: demo_ingestion
+          notebook_task:
+            notebook_path: ../../src/notebooks/ingestion.ipynb
+            base_parameters:
+              catalog: ${var.catalog}
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/pratham2004poojari@gmail.com
