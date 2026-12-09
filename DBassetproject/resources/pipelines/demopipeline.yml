@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    pipeline_demopipelineetl:
+      name: demopipelineETL
+      libraries:
+        - glob:
+            include: ../../src/ETLpipelines/demopipelineETL/transformations/**
+      schema: default
+      photon: true
+      channel: CURRENT
+      catalog: ${var.catalog}
+      serverless: true
+      root_path: ../../src/ETLpipelines/demopipelineETL
+
